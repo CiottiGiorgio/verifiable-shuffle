@@ -243,8 +243,6 @@ __pcg128_unbounded_random:
 // smart_contracts.verifiable_shuffle.contract.binary_logarithm(n: uint64, m: uint64) -> uint64:
 binary_logarithm:
     proto 2 1
-    bytec_0 // ""
-    dup
     frame_dig -2
     bitlen
     intc_0 // 1
@@ -254,65 +252,61 @@ binary_logarithm:
     swap
     shl
     dup
+    cover 2
     frame_dig -2
     ==
     bz binary_logarithm_after_if_else@2
-    frame_dig 2
     frame_dig -1
     shl
-    frame_bury 0
+    swap
     retsub
 
 binary_logarithm_after_if_else@2:
     intc_1 // 0
-    frame_bury 1
-    intc_1 // 0
-    frame_bury 0
+    dup
 
 binary_logarithm_for_header@3:
-    frame_dig 0
+    dup
     frame_dig -1
     <
     bz binary_logarithm_after_for@8
-    frame_dig 1
+    swap
     intc_0 // 1
     shl
-    frame_bury 1
+    swap
     frame_dig -2
     dup
     mulw
-    frame_dig 3
+    frame_dig 0
     divw
     frame_bury -2
     pushint 2
-    frame_dig 2
+    dig 3
     shl
     frame_dig -2
     <=
     bz binary_logarithm_after_if_else@6
-    frame_dig 1
+    swap
     intc_0 // 1
     |
-    frame_bury 1
+    swap
     frame_dig -2
     intc_0 // 1
     shr
     frame_bury -2
 
 binary_logarithm_after_if_else@6:
-    frame_dig 0
     intc_0 // 1
     +
-    frame_bury 0
     b binary_logarithm_for_header@3
 
 binary_logarithm_after_for@8:
-    frame_dig 2
+    pop
+    swap
     frame_dig -1
     shl
-    frame_dig 1
     |
-    frame_bury 0
+    swap
     retsub
 
 
@@ -324,17 +318,16 @@ linear_search:
     intc_1 // 0
 
 linear_search_for_header@1:
-    frame_dig 1
-    frame_dig 0
+    dup
+    dig 2
     <
     bz linear_search_after_for@6
     frame_dig -2
-    frame_dig 1
+    dig 1
     extract_uint32
     frame_dig -1
     ==
     bz linear_search_after_if_else@4
-    frame_dig 1
     dup
     pushint 4
     +
@@ -343,15 +336,12 @@ linear_search_for_header@1:
     extract_uint32
     intc_0 // 1
     cover 2
-    uncover 4
-    uncover 4
+    uncover 3
     retsub
 
 linear_search_after_if_else@4:
-    frame_dig 1
     pushint 8
     +
-    frame_bury 1
     b linear_search_for_header@1
 
 linear_search_after_for@6:
@@ -401,7 +391,7 @@ get_templated_safety_round_gap:
 // smart_contracts.verifiable_shuffle.contract.VerifiableShuffle.commit[routing]() -> void:
 commit:
     bytec_0 // ""
-    dupn 7
+    dup
     txna ApplicationArgs 1
     dup
     len
@@ -417,7 +407,7 @@ commit:
     assert // invalid number of bytes for arc4.uint32
     txna ApplicationArgs 3
     dup
-    cover 2
+    cover 3
     dup
     len
     intc_0 // 1
@@ -426,7 +416,7 @@ commit:
     swap
     btoi
     dup
-    cover 2
+    cover 3
     intc 11 // TMPL_SAFETY_ROUND_GAP
     >=
     assert // The round delay is less than the safety parameters
@@ -441,10 +431,10 @@ commit:
 
 commit_bool_merge@5:
     assert // There must be at least one winner and less than 35
-    dig 3
+    dig 1
     btoi
     dup
-    bury 8
+    cover 2
     dup
     pushint 2
     >=
@@ -460,13 +450,12 @@ commit_bool_merge@5:
     /
     intc_0 // 1
     +
-    bury 10
+    bury 7
     intc_1 // 0
-    bury 12
 
 commit_for_header@6:
-    dig 11
-    dig 10
+    dup
+    dig 8
     <
     bz commit_after_for@10
     itxn_begin
@@ -477,35 +466,32 @@ commit_for_header@6:
     intc_1 // 0
     itxn_field Fee
     itxn_submit
-    dig 11
     intc_0 // 1
     +
-    bury 12
     b commit_for_header@6
 
 commit_after_for@10:
-    intc_0 // 1
-    bury 9
+    pop
     intc_1 // 0
-    bury 6
-    dig 6
+    intc_0 // 1
+    uncover 3
     dup
     intc_0 // 1
     +
-    bury 6
-    dig 1
+    cover 2
+    uncover 4
     -
     intc_0 // 1
     +
-    bury 11
+    swap
 
 commit_for_header@12:
-    dig 10
-    dig 5
+    dig 1
+    dig 3
     <
     bz commit_after_for@18
-    dig 8
-    dig 11
+    dup
+    dig 2
     mulw
     bury 9
     bnz commit_if_body@15
@@ -516,34 +502,30 @@ commit_for_header@12:
     bz commit_else_body@16
 
 commit_if_body@15:
-    dig 8
     pushint 16
     callsub binary_logarithm
-    dig 6
+    uncover 3
     +
-    bury 6
-    dig 10
-    bury 9
+    cover 2
+    dup
 
 commit_after_if_else@17:
-    dig 10
+    swap
     intc_0 // 1
     +
-    bury 11
+    swap
     b commit_for_header@12
 
 commit_else_body@16:
-    dig 8
-    dig 11
+    dig 1
     *
-    bury 9
     b commit_after_if_else@17
 
 commit_after_for@18:
-    dig 8
+    bury 1
+    bury 1
     pushint 16
     callsub binary_logarithm
-    dig 6
     +
     pushint 8388608
     <=
@@ -554,9 +536,9 @@ commit_after_for@18:
     +
     itob
     concat
-    dig 4
+    swap
     concat
-    dig 3
+    dig 2
     concat
     txn Sender
     bytec_2 // "commitment"
@@ -573,9 +555,8 @@ commit_bool_false@4:
 // smart_contracts.verifiable_shuffle.contract.VerifiableShuffle.reveal[routing]() -> void:
 reveal:
     intc_1 // 0
-    dupn 6
+    dupn 3
     bytec_0 // ""
-    dupn 11
     txn Sender
     intc_1 // 0
     bytec_2 // "commitment"
@@ -591,7 +572,7 @@ reveal:
     dup
     pushint 44
     getbyte
-    swap
+    cover 2
     global Round
     dig 1
     extract 32 8
@@ -605,8 +586,11 @@ reveal:
     swap
     extract 0 32
     dup
-    cover 2
-    pushbytes 0x0020
+    cover 3
+    dup
+    len
+    itob
+    extract 6 2
     swap
     concat
     intc 10 // TMPL_RANDOMNESS_BEACON
@@ -622,7 +606,9 @@ reveal:
     itxn_field Fee
     itxn_submit
     itxn LastLog
-    dupn 2
+    dup
+    cover 2
+    dup
     extract 0 4
     bytec_1 // 0x151f7c75
     ==
@@ -644,15 +630,15 @@ reveal_for_header@3:
     pushint 11
     <
     bz reveal_after_for@6
-    dupn 2
+    dup
     bytec_0 // 0x
     stores
     intc_0 // 1
     +
-    bury 1
     b reveal_for_header@3
 
 reveal_after_for@6:
+    pop
     dig 3
     pushint 500
     *
@@ -660,13 +646,11 @@ reveal_after_for@6:
     /
     intc_0 // 1
     +
-    bury 14
     intc_1 // 0
-    bury 17
 
 reveal_for_header@7:
-    dig 16
-    dig 14
+    dup
+    dig 2
     <
     bz reveal_after_for@11
     itxn_begin
@@ -677,22 +661,20 @@ reveal_for_header@7:
     intc_1 // 0
     itxn_field Fee
     itxn_submit
-    dig 16
     intc_0 // 1
     +
-    bury 17
     b reveal_for_header@7
 
 reveal_after_for@11:
+    popn 2
     dig 3
-    dig 5
+    dig 1
     <
     bz reveal_ternary_false@13
     dig 3
-    bury 11
 
 reveal_ternary_merge@14:
-    dig 1
+    dig 2
     extract 6 0
     dup
     len
@@ -768,57 +750,57 @@ reveal_ternary_merge@14:
     addw
     bury 1
     bytec 4 // 0x0000
-    bury 22
+    cover 5
     intc_1 // 0
     swap
-    bury 11
+    cover 7
     swap
-    bury 11
+    cover 6
     swap
-    bury 11
+    cover 5
     swap
-    bury 11
-    bury 1
+    cover 2
 
 reveal_for_header@15:
     dup
-    dig 11
+    dig 2
     <
     bz reveal_after_for@21
     dup
     itob
     dup
-    bury 23
+    bury 15
     dig 5
     itob
-    bury 20
+    swap
     bytec 4 // 0x0000
-    bury 22
+    cover 6
     bytec_0 // 0x
     b==
     bz reveal_else_body@30
-    dig 18
+    dup
     bytec_0 // 0x
     b==
     bz reveal_else_body@30
+    pop
     intc_1 // 0
-    bury 16
+    cover 3
 
 reveal_for_header@27:
-    dig 15
+    dig 3
     intc_0 // 1
     <
     bz reveal_after_if_else@40
-    dig 9
-    dig 9
-    dig 9
-    dig 9
+    uncover 2
+    uncover 7
+    uncover 8
+    uncover 9
     callsub __pcg128_unbounded_random
     cover 4
-    bury 11
-    bury 11
-    bury 11
-    bury 11
+    cover 10
+    cover 9
+    cover 8
+    cover 3
     dup
     len
     pushint 16
@@ -827,7 +809,7 @@ reveal_for_header@27:
     pushint 16
     bzero
     b|
-    dig 21
+    uncover 6
     dup
     intc_1 // 0
     extract_uint16
@@ -838,20 +820,22 @@ reveal_for_header@27:
     replace2 0
     swap
     concat
-    bury 21
-    dig 15
+    cover 5
+    uncover 3
     intc_0 // 1
     +
-    bury 16
+    cover 3
     b reveal_for_header@27
 
 reveal_after_if_else@40:
-    dig 20
+    uncover 3
+    pop
+    uncover 4
     extract 2 16
     pushint 12
     extract_uint32
     dup
-    bury 14
+    cover 7
     dig 1
     dup
     pushint 11
@@ -862,19 +846,19 @@ reveal_after_if_else@40:
     cover 2
     pop
     select
-    bury 16
+    cover 7
     dup
     pushint 11
     %
     dup
-    bury 8
+    bury 16
     loads
     dup
-    cover 2
+    cover 5
     dig 1
     callsub linear_search
     cover 2
-    bury 16
+    cover 5
     cover 2
     dig 2
     select
@@ -885,7 +869,7 @@ reveal_after_if_else@40:
     <=
     assert // overflow
     extract 4 4
-    dig 20
+    uncover 7
     dup
     intc_1 // 0
     extract_uint16
@@ -896,12 +880,14 @@ reveal_after_if_else@40:
     replace2 0
     swap
     concat
-    bury 20
+    cover 6
     bz reveal_else_body@18
-    dig 12
+    uncover 9
+    pop
+    uncover 2
     pushint 4
     +
-    dig 16
+    uncover 8
     itob
     dup
     bitlen
@@ -909,20 +895,23 @@ reveal_after_if_else@40:
     <=
     assert // overflow
     extract 4 4
+    uncover 5
+    cover 2
     replace3
+    cover 3
 
 reveal_after_if_else@19:
-    dig 6
-    swap
+    dig 12
+    uncover 4
     stores
-    dup
     intc_0 // 1
     +
-    bury 1
     b reveal_for_header@15
 
 reveal_else_body@18:
-    dig 13
+    uncover 2
+    pop
+    uncover 8
     itob
     dup
     bitlen
@@ -930,7 +919,7 @@ reveal_else_body@18:
     <=
     assert // overflow
     extract 4 4
-    dig 16
+    uncover 8
     itob
     dup
     bitlen
@@ -939,15 +928,17 @@ reveal_else_body@18:
     assert // overflow
     extract 4 4
     concat
+    uncover 4
+    swap
     concat
+    cover 3
     b reveal_after_if_else@19
 
 reveal_else_body@30:
-    dig 18
+    dup
     bytec_0 // 0x
     b!=
     bz reveal_else_body@32
-    dig 18
     dup
     bytec_3 // 0x01
     b>
@@ -959,16 +950,16 @@ reveal_else_body@30:
     dup
     bytec_3 // 0x01
     b-
-    dig 23
+    dig 16
     dup
     uncover 2
     b<
     assert
     b-
-    bury 24
+    bury 17
 
 reveal_after_if_else@33:
-    dig 23
+    dig 16
     dup
     b~
     bytec_3 // 0x01
@@ -977,36 +968,36 @@ reveal_after_if_else@33:
     b&
     swap
     b%
-    bury 20
+    bury 14
     intc_1 // 0
-    bury 16
+    cover 3
 
 reveal_for_header@34:
-    dig 15
+    dig 3
     intc_0 // 1
     <
     bz reveal_after_if_else@40
 
 reveal_while_top@36:
-    dig 9
-    dig 9
-    dig 9
-    dig 9
+    uncover 2
+    uncover 7
+    uncover 8
+    uncover 9
     callsub __pcg128_unbounded_random
     dup
     cover 5
-    bury 28
-    bury 11
-    bury 11
-    bury 11
-    bury 11
-    dig 20
+    bury 18
+    cover 10
+    cover 9
+    cover 8
+    cover 3
+    dig 15
     b>=
     bz reveal_while_top@36
-    dig 22
-    dig 24
+    dig 16
+    dig 18
     b%
-    dig 22
+    dig 16
     b+
     dup
     len
@@ -1016,7 +1007,7 @@ reveal_while_top@36:
     pushint 16
     bzero
     b|
-    dig 21
+    uncover 6
     dup
     intc_1 // 0
     extract_uint16
@@ -1027,15 +1018,16 @@ reveal_while_top@36:
     replace2 0
     swap
     concat
-    bury 21
-    dig 15
+    cover 5
+    uncover 3
     intc_0 // 1
     +
-    bury 16
+    cover 3
     b reveal_for_header@34
 
 reveal_else_body@32:
-    dig 21
+    pop
+    dig 14
     dup
     pushbytes 0x80000000000000000000000000000000
     b<
@@ -1043,11 +1035,18 @@ reveal_else_body@32:
     bytec 5 // 0x0100000000000000000000000000000000
     swap
     b-
-    bury 24
+    bury 17
     b reveal_after_if_else@33
 
 reveal_after_for@21:
-    dig 4
+    popn 3
+    uncover 2
+    pop
+    uncover 2
+    pop
+    uncover 2
+    pop
+    swap
     dig 4
     ==
     bz reveal_after_if_else@23
@@ -1070,7 +1069,7 @@ reveal_after_for@21:
     <=
     assert // overflow
     extract 4 4
-    dig 18
+    swap
     dup
     intc_1 // 0
     extract_uint16
@@ -1081,13 +1080,12 @@ reveal_after_for@21:
     replace2 0
     swap
     concat
-    bury 18
 
 reveal_after_if_else@23:
     dig 2
     pushbytes 0x0022
     concat
-    dig 18
+    swap
     concat
     bytec_1 // 0x151f7c75
     swap
@@ -1100,5 +1098,4 @@ reveal_ternary_false@13:
     dig 3
     intc_0 // 1
     -
-    bury 11
     b reveal_ternary_merge@14

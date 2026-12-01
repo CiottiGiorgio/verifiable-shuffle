@@ -19,12 +19,11 @@ tenacity = "^9.0.0"
 algokit-client-generator = "^2.1.0"
 black = {extras = ["d"], version = "*"}
 ruff = ">=0.15.8,<0.17.0"
-mypy = "^1"
+mypy = "^2"
 pytest = "*"
 pytest-cov = "*"
 pip-audit = "*"
-pre-commit = "*"
-puyapy = "*"
+puyapy = "5.10.1"
 
 [build-system]
 requires = ["poetry-core"]
