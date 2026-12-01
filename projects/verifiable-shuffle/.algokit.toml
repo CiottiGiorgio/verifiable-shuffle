@@ -35,9 +35,7 @@ test = { commands = [
 ], description = 'Run smart contract tests' }
 audit = { commands = [
   # Authors don't plan on ever fixing this vuln. It does not affect us because we only sign testing data.
-  # virtualenv is a dev-only transitive dependency (via pre-commit). Its fixes need packaging>=26.3, which conflicts with puyapy's packaging<25 pin.
-  # Remove these ignores once puyapy allows packaging>=26.3.
-  'poetry run pip-audit --ignore-vuln CVE-2024-23342 --ignore-vuln PYSEC-2026-4372 --ignore-vuln PYSEC-2026-4373 --ignore-vuln PYSEC-2026-4374 --ignore-vuln PYSEC-2026-4375 --ignore-vuln PYSEC-2026-4376 --ignore-vuln PYSEC-2026-4377 --ignore-vuln PYSEC-2026-4378 --ignore-vuln PYSEC-2026-4379 --ignore-vuln PYSEC-2026-4380 --ignore-vuln PYSEC-2026-4381 --ignore-vuln PYSEC-2026-4382 --ignore-vuln PYSEC-2026-4383 --ignore-vuln PYSEC-2026-4384',
+  'poetry run pip-audit --ignore-vuln CVE-2024-23342',
 ], description = 'Audit with pip-audit' }
 lint = { commands = [
   'poetry run black .',
