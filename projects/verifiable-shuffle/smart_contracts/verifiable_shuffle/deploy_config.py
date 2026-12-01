@@ -39,7 +39,7 @@ def deploy() -> None:
         VerifiableShuffleOpupFactory, default_sender=deployer_.address
     )
 
-    @retry(stop=stop_after_attempt(10), wait=wait_fixed(2))  # type: ignore[misc]
+    @retry(stop=stop_after_attempt(10), wait=wait_fixed(2))
     def get_opup_with_retry() -> VerifiableShuffleOpupClient:
         return opup_factory.get_app_client_by_creator_and_name(
             deployer_.address, opup_factory.app_spec.name
@@ -52,7 +52,7 @@ def deploy() -> None:
             MockRandomnessBeaconFactory, default_sender=deployer_.address
         )
 
-        @retry(stop=stop_after_attempt(10), wait=wait_fixed(2))  # type: ignore[misc]
+        @retry(stop=stop_after_attempt(10), wait=wait_fixed(2))
         def get_mock_randomness_beacon_with_retry() -> MockRandomnessBeaconClient:
             return mock_randomness_beacon_factory.get_app_client_by_creator_and_name(
                 deployer_.address, mock_randomness_beacon_factory.app_spec.name
@@ -127,7 +127,7 @@ def deploy() -> None:
     # Even though delay=1, we still need to retry this transaction a couple of times because
     #  we could be waiting for the VRF off-the-chain service to upload the VRF result to the
     #  Randomness Beacon.
-    @retry(stop=stop_after_attempt(21), wait=wait_fixed(3))  # type: ignore[misc]
+    @retry(stop=stop_after_attempt(21), wait=wait_fixed(3))
     def reveal_simulate_with_retry() -> None:
         verifiable_shuffle_client.new_group().close_out.reveal(
             params=CommonAppCallParams(

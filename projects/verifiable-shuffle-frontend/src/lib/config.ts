@@ -3,7 +3,7 @@ import {
 	PUBLIC_ALGOD_PORT,
 	PUBLIC_INDEXER_SERVER,
 	PUBLIC_INDEXER_PORT
-} from '$env/static/public';
+} from '$app/env/public';
 
 export interface AlgoSvelteClientConfig {
 	server: string;

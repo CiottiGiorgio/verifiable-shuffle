@@ -6,9 +6,9 @@ import {
 import {
 	getAlgodConfigFromSvelteEnvironment,
 	getIndexerConfigFromSvelteEnvironment
-} from '$lib/config';
+} from '#lib/config.ts';
 import { AlgorandClient } from '@algorandfoundation/algokit-utils';
-import { PUBLIC_APP_CREATOR } from '$env/static/public';
+import { PUBLIC_APP_CREATOR } from '$app/env/public';
 
 /**
  * Creates a reactive shuffle client that automatically updates when the wallet state changes.

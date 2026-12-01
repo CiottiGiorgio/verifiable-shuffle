@@ -1,5 +1,5 @@
 <script lang="ts">
-	import favicon from '$lib/assets/favicon.svg';
+	import favicon from '#lib/assets/favicon.svg';
 	import { WalletManager, NetworkId, useWalletContext } from '@txnlab/use-wallet-svelte';
 	import { lute } from '@txnlab/use-wallet-lute';
 	import { pera } from '@txnlab/use-wallet-pera';
