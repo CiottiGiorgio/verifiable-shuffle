@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { createShuffleClient } from '$lib/shuffle-client.svelte';
+	import { createShuffleClient } from '#lib/shuffle-client.svelte.ts';
 	import { microAlgos } from '@algorandfoundation/algokit-utils';
-	import { createBlockchainMonitor } from '$lib/blockchain-monitor.svelte';
-	import { retry } from '$lib/retry';
+	import { createBlockchainMonitor } from '#lib/blockchain-monitor.svelte.ts';
+	import { retry } from '#lib/retry.ts';
 	import { useWallet } from '@txnlab/use-wallet-svelte';
 
 	const { activeAddress } = useWallet();

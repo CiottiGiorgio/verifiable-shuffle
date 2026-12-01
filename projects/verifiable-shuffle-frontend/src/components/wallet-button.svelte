@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { useWallet } from '@txnlab/use-wallet-svelte';
-	import { ellipseAddress } from '$lib/utils';
+	import { ellipseAddress } from '#lib/utils.ts';
 
 	const { wallets, isReady, activeAddress, activeWallet } = useWallet();
 
