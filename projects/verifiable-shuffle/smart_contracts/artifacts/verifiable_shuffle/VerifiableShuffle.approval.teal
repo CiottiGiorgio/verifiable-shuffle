@@ -4,7 +4,7 @@
 // algopy.arc4.ARC4Contract.approval_program() -> uint64:
 main:
     intcblock 1 0 6364136223846793005 32 4294967295 1442695040888963407 1442695040888963409 1442695040888963411 1442695040888963413 TMPL_VERIFIABLE_SHUFFLE_OPUP TMPL_RANDOMNESS_BEACON TMPL_SAFETY_ROUND_GAP
-    bytecblock 0x 0x151f7c75 "commitment" 0x01 0x0000 0x0100000000000000000000000000000000
+    bytecblock 0x 0x151f7c75 "commitment" 0x01 0x0100000000000000000000000000000000
     txn NumAppArgs
     bz main_bare_routing@15
     pushbytess 0x50724384 0x33ce11eb // method "commit(uint8,uint32,uint8)void", method "reveal()(byte[32],uint32[])"
@@ -749,7 +749,7 @@ reveal_ternary_merge@14:
     intc 8 // 1442695040888963413
     addw
     bury 1
-    bytec 4 // 0x0000
+    pushbytes 0x0000
     cover 5
     intc_1 // 0
     swap
@@ -773,7 +773,7 @@ reveal_for_header@15:
     dig 5
     itob
     swap
-    bytec 4 // 0x0000
+    pushbytes 0x0001
     cover 6
     bytec_0 // 0x
     b==
@@ -801,23 +801,7 @@ reveal_for_header@27:
     cover 9
     cover 8
     cover 3
-    dup
-    len
-    pushint 16
-    <=
-    assert // overflow
-    pushint 16
-    bzero
-    b|
     uncover 6
-    dup
-    intc_1 // 0
-    extract_uint16
-    intc_0 // 1
-    +
-    itob
-    extract 6 0
-    replace2 0
     swap
     concat
     cover 5
@@ -944,7 +928,7 @@ reveal_else_body@30:
     b>
     assert
     dup
-    bytec 5 // 0x0100000000000000000000000000000000
+    bytec 4 // 0x0100000000000000000000000000000000
     b<
     assert
     dup
@@ -999,23 +983,10 @@ reveal_while_top@36:
     b%
     dig 16
     b+
-    dup
-    len
-    pushint 16
-    <=
-    assert // overflow
     pushint 16
     bzero
     b|
     uncover 6
-    dup
-    intc_1 // 0
-    extract_uint16
-    intc_0 // 1
-    +
-    itob
-    extract 6 0
-    replace2 0
     swap
     concat
     cover 5
@@ -1032,7 +1003,7 @@ reveal_else_body@32:
     pushbytes 0x80000000000000000000000000000000
     b<
     assert
-    bytec 5 // 0x0100000000000000000000000000000000
+    bytec 4 // 0x0100000000000000000000000000000000
     swap
     b-
     bury 17
